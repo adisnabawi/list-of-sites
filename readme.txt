@@ -1,10 +1,10 @@
 === List of Sites ===
 Contributors: adisnabawi
 Tags: multisite, sites, shortcode, directory, list
-Requires at least: 5.5
-Tested up to: 6.7
+Requires at least: 6.5
+Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.2.0
+Stable tag: 0.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -33,6 +33,10 @@ Index 0 of the JSON array is treated as the main network site and is skipped on 
 Responses are cached for 15 minutes.
 
 == Changelog ==
+
+= 0.2.1 =
+* Compatibility: declared tested up to WordPress 7.1, with PHP 8.4 as the default runtime (minimum 7.4). Requires WordPress 6.5 or newer.
+* Hardened request input handling for PHP 8 strict types. The admin script is now deferred.
 
 = 0.2.0 =
 * Security hardening: nonces, escaping, SSRF-safe requests and URL validation.

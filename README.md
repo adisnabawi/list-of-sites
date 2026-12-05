@@ -4,9 +4,9 @@ Displays a list of websites as Bootstrap cards using a shortcode. The list is re
 
 | | |
 |---|---|
-| Version | 0.2.0 |
-| Requires WordPress | 5.5+ |
-| Requires PHP | 7.4+ |
+| Version | 0.2.1 |
+| Requires WordPress | 6.5+ (tested up to 7.1) |
+| Requires PHP | 7.4+ (PHP 8.4 is the default and recommended version) |
 | Author | Adis Nabawi, Azizan ([LinkedIn](https://www.linkedin.com/in/adisazizan/)) |
 | License | GPL-2.0-or-later |
 
@@ -58,6 +58,11 @@ Remote responses are cached for **15 minutes** with transients. Deleting a URL c
 - Deleting the plugin (not just deactivating it) removes its table, option and cache (`uninstall.php`).
 
 ## Changelog
+
+### 0.2.1
+- Compatibility: declared tested up to WordPress 7.1, with PHP 8.4 as the default runtime (minimum 7.4). Requires WordPress 6.5 or newer.
+- Hardened request input handling for PHP 8 strict types (array input no longer causes a fatal error).
+- The admin script is now deferred.
 
 ### 0.2.0
 - Security: nonces/CSRF protection, escaped output (fixes XSS from remote data and from `REQUEST_URI`), SSRF-safe fetching, URL validation.

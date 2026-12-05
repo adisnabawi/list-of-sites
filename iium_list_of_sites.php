@@ -3,8 +3,9 @@
  * Plugin Name:       List of Sites
  * Plugin URI:        https://github.com/adisnabawi/list-of-sites
  * Description:       Display a list of sites (e.g. from a WordPress multisite network) anywhere using a shortcode.
- * Version:           0.2.0
- * Requires at least: 5.5
+ * Version:           0.2.1
+ * Requires at least: 6.5
+ * Tested up to:      7.1
  * Requires PHP:      7.4
  * Author:            Adis Nabawi, Azizan
  * Author URI:        https://www.linkedin.com/in/adisazizan/
@@ -15,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'IIUM_LOS_VERSION', '0.2.0' );
+define( 'IIUM_LOS_VERSION', '0.2.1' );
 define( 'IIUM_LOS_CACHE_TTL', 15 * MINUTE_IN_SECONDS );
 
 /**
@@ -161,7 +162,16 @@ function iiumlistsites_styles_script( $hook ) {
 		return;
 	}
 	wp_enqueue_style( 'iium-list-of-sites-admin', plugin_dir_url( __FILE__ ) . 'css/iiumlistsite.css', array(), IIUM_LOS_VERSION );
-	wp_enqueue_script( 'iium-list-of-sites-admin', plugin_dir_url( __FILE__ ) . 'js/iiumlistsite.js', array(), IIUM_LOS_VERSION, true );
+	wp_enqueue_script(
+		'iium-list-of-sites-admin',
+		plugin_dir_url( __FILE__ ) . 'js/iiumlistsite.js',
+		array(),
+		IIUM_LOS_VERSION,
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
+	);
 }
 add_action( 'admin_enqueue_scripts', 'iiumlistsites_styles_script' );
 
@@ -189,7 +199,7 @@ function iium_los_redirect( $status ) {
 	wp_safe_redirect(
 		add_query_arg(
 			array(
-				'page'           => 'iium-list-of-sites',
+				'page'            => 'iium-list-of-sites',
 				'iium_los_notice' => $status,
 			),
 			admin_url( 'admin.php' )
@@ -207,7 +217,8 @@ function iium_los_handle_add() {
 	}
 	check_admin_referer( 'iium_los_add' );
 
-	$url = isset( $_POST['apiUrl'] ) ? esc_url_raw( trim( wp_unslash( $_POST['apiUrl'] ) ), array( 'http', 'https' ) ) : '';
+	$raw = isset( $_POST['apiUrl'] ) && is_string( $_POST['apiUrl'] ) ? wp_unslash( $_POST['apiUrl'] ) : '';
+	$url = '' !== $raw ? esc_url_raw( trim( $raw ), array( 'http', 'https' ) ) : '';
 
 	if ( empty( $url ) || ! wp_http_validate_url( $url ) ) {
 		iium_los_redirect( 'invalid' );
@@ -235,7 +246,7 @@ function iium_los_handle_delete() {
 		wp_die( esc_html__( 'You are not allowed to do this.', 'list_of_sites_adis' ), 403 );
 	}
 
-	$id = isset( $_POST['deleteAPI'] ) ? absint( $_POST['deleteAPI'] ) : 0;
+	$id = isset( $_POST['deleteAPI'] ) && is_scalar( $_POST['deleteAPI'] ) ? absint( $_POST['deleteAPI'] ) : 0;
 	check_admin_referer( 'iium_los_delete_' . $id );
 
 	global $wpdb;

@@ -1,0 +1,13 @@
+# OS / editor
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+
+# Build
+node_modules/
+*.css.map
+*.zip

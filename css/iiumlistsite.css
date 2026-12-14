@@ -1,59 +1,604 @@
-.iiumcard {
- margin-bottom: 10px;
+/*
+ * List of Sites: front end. Standalone (no Bootstrap needed).
+ * Customised through CSS variables set on .los by the plugin settings.
+ */
+
+.los {
+	--los-accent: #0f6e6c;
+	--los-on-accent: #fff;
+	--los-radius: 14px;
+	--los-gap: 24px;
+	--los-ink: #14232b;
+	--los-text: #3c4b55;
+	--los-muted: #66757f;
+	--los-line: #dde3e8;
+	--los-surface: #fff;
+	container: los / inline-size;
+	margin: 1.5em auto;
+	color: var(--los-ink);
+	font-size: 16px;
+	line-height: 1.5;
 }
 
-.iiumcolor {
-    background-color: #00928F;
-    border-color: #00928F;
+.los *,
+.los *::before,
+.los *::after {
+	box-sizing: border-box;
 }
 
-.iiumlistingform {
-    margin-bottom: 20px;
-    width: 90%;
-    border-collapse: collapse;
-    border: 1px solid rgb(95, 95, 95);
+.los-sr {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+	border: 0;
 }
 
-.iiumlistingform tr, .iiumlistingform td, .iiumlistingform th{
-    border: 1px solid rgb(95, 95, 95);
-    padding:10px;
+/* Grid ------------------------------------------------------------------ */
+
+.los .los__grid {
+	display: grid;
+	grid-template-columns: repeat(var(--los-cols, 3), minmax(0, 1fr));
+	gap: var(--los-gap);
+	margin: 0;
+	padding: 0;
+	list-style: none;
 }
 
-.iiumlistingform .center{
-    text-align: center;
+.los .los__item {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	min-width: 0;
 }
 
-.iiumlistingform input{
-    width:100%;
+.los .los__item[hidden],
+.los [hidden] {
+	display: none !important;
 }
 
-.iiumlistingform .clipiiumbtn {
-    min-height: 30px;
-    background-color: rgb(2, 118, 122);
-    color:#fff;
-    border:0px;
-    border-radius: 5px;
-    padding:8px;
-    margin: 3px;
-    width: 100%;
+.los[data-columns="2"] .los__grid { --los-cols: 2; }
+.los[data-columns="3"] .los__grid { --los-cols: 3; }
+.los[data-columns="4"] .los__grid { --los-cols: 4; }
+
+@container los (max-width: 900px) {
+	.los[data-columns="4"] .los__grid { --los-cols: 3; }
 }
 
-.iiumlistingform .clipiiumbtn:hover {
-    background-color: rgb(1, 66, 68);
-    cursor: pointer;
+@container los (max-width: 680px) {
+	.los[data-columns] .los__grid { --los-cols: 2; }
 }
 
-.iiumlistingform .deleteiiumlist {
-    min-height: 30px;
-    background-color: rgb(148, 18, 18);
-    color:#fff;
-    border:0px;
-    border-radius: 5px;
-    margin: 3px;
-    padding:8px;
+@container los (max-width: 440px) {
+	.los[data-columns] .los__grid { --los-cols: 1; }
 }
 
-.iiumlistingform .deleteiiumlist:hover {
-    background-color: rgb(92, 2, 2);
-    cursor: pointer;
+.los[data-layout="list"] .los__grid {
+	grid-template-columns: minmax(0, 1fr);
+	gap: 16px;
+}
+
+/* Card ------------------------------------------------------------------ */
+
+.los .los-card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	overflow: hidden;
+	background: var(--los-surface);
+	border: 1px solid var(--los-line);
+	border-radius: var(--los-radius);
+	transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.los[data-style="elevated"] .los-card {
+	border-color: rgba(20, 35, 43, 0.07);
+	box-shadow: 0 1px 2px rgba(20, 35, 43, 0.06), 0 10px 24px -14px rgba(20, 35, 43, 0.25);
+}
+
+.los[data-style="outline"] .los-card {
+	box-shadow: none;
+}
+
+.los[data-style="flat"] .los-card {
+	background: #f3f6f8;
+	border-color: transparent;
+	box-shadow: none;
+}
+
+.los .los-card:hover,
+.los .los-card:focus-within {
+	transform: translateY(-3px);
+	border-color: color-mix(in srgb, var(--los-accent) 50%, transparent);
+}
+
+.los[data-style="elevated"] .los-card:hover,
+.los[data-style="elevated"] .los-card:focus-within {
+	box-shadow: 0 2px 4px rgba(20, 35, 43, 0.06), 0 18px 32px -14px rgba(20, 35, 43, 0.32);
+}
+
+/* Picture */
+
+.los .los-card__media {
+	position: relative;
+	flex: none;
+	aspect-ratio: 16 / 9;
+	overflow: hidden;
+	background: #e9eef1;
+}
+
+.los[data-ratio="3-2"] .los-card__media { aspect-ratio: 3 / 2; }
+.los[data-ratio="4-3"] .los-card__media { aspect-ratio: 4 / 3; }
+.los[data-ratio="1-1"] .los-card__media { aspect-ratio: 1 / 1; }
+
+.los .los-card__img {
+	position: absolute;
+	inset: 0;
+	display: block;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	margin: 0;
+	object-fit: cover;
+	transition: transform 0.4s ease;
+}
+
+.los[data-fit="contain"] .los-card__media {
+	background: #f4f7f8;
+}
+
+.los[data-fit="contain"] .los-card__img {
+	object-fit: contain;
+	padding: 9%;
+	background: transparent;
+	/* Logos with a white background blend into the tile instead of showing a box. */
+	mix-blend-mode: multiply;
+}
+
+/* A single site can override the list-wide fit (photo = fill, logo = whole picture). */
+.los .los-card__media[data-fit="cover"] {
+	background: #e9eef1;
+}
+
+.los .los-card__media[data-fit="cover"] .los-card__img {
+	padding: 0;
+	object-fit: cover;
+	mix-blend-mode: normal;
+}
+
+.los .los-card__media[data-fit="contain"] {
+	background: #f4f7f8;
+}
+
+.los .los-card__media[data-fit="contain"] .los-card__img {
+	padding: 9%;
+	object-fit: contain;
+	mix-blend-mode: multiply;
+}
+
+.los .los-card:hover .los-card__img {
+	transform: scale(1.04);
+}
+
+.los .los-card__ph {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: clamp(26px, 8cqi, 44px);
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	color: hsl(var(--los-hue, 180) 45% 26%);
+	background: linear-gradient(135deg, hsl(var(--los-hue, 180) 62% 91%), hsl(calc(var(--los-hue, 180) + 28) 55% 80%));
+}
+
+/* Body */
+
+.los .los-card__body {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 6px;
+	min-width: 0;
+	padding: 18px 20px 20px;
+}
+
+.los .los-card__title {
+	margin: 0;
+	padding: 0;
+	font-size: 1.125rem;
+	font-weight: 700;
+	line-height: 1.3;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+.los .los-card__title a.los-card__link {
+	color: var(--los-ink);
+	text-decoration: none;
+	border: 0;
+	box-shadow: none;
+	background: none;
+}
+
+/* The whole card is clickable through the title link. */
+.los .los-card__link::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	border-radius: var(--los-radius);
+}
+
+.los .los-card__title a.los-card__link:hover,
+.los .los-card__title a.los-card__link:focus {
+	color: var(--los-accent);
+	text-decoration: none;
+}
+
+.los .los-card__link:focus-visible {
+	outline: none;
+}
+
+.los .los-card__link:focus-visible::after {
+	outline: 3px solid var(--los-accent);
+	outline-offset: -3px;
+}
+
+.los .los-card__host {
+	margin: 0;
+	overflow: hidden;
+	font-size: 0.8125rem;
+	color: var(--los-muted);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.los .los-card__desc {
+	display: -webkit-box;
+	margin: 4px 0 0;
+	overflow: hidden;
+	font-size: 0.9375rem;
+	line-height: 1.55;
+	color: var(--los-text);
+	-webkit-line-clamp: 3;
+	-webkit-box-orient: vertical;
+}
+
+.los .los-card__foot {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px 12px;
+	margin-top: auto;
+	padding-top: 14px;
+}
+
+.los .los-card__date {
+	font-size: 0.8125rem;
+	color: var(--los-muted);
+}
+
+.los .los-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin-left: auto;
+	padding: 8px 14px;
+	font-size: 0.875rem;
+	font-weight: 600;
+	line-height: 1.2;
+	color: var(--los-on-accent);
+	background: var(--los-accent);
+	border-radius: min(var(--los-radius), 10px);
+	transition: filter 0.2s ease;
+}
+
+.los .los-btn__arrow {
+	transition: transform 0.2s ease;
+}
+
+.los .los-card:hover .los-btn {
+	filter: brightness(1.08);
+}
+
+.los .los-card:hover .los-btn__arrow {
+	transform: translateX(3px);
+}
+
+/* List layout */
+
+.los[data-layout="list"] .los-card {
+	flex-direction: row;
+}
+
+.los[data-layout="list"] .los-card__media {
+	width: 240px;
+	align-self: stretch;
+}
+
+.los[data-layout="list"] .los-card__body {
+	justify-content: center;
+}
+
+.los[data-layout="list"] .los-card__foot {
+	margin-top: 8px;
+}
+
+@container los (max-width: 560px) {
+	.los[data-layout="list"] .los-card {
+		flex-direction: column;
+	}
+
+	.los[data-layout="list"] .los-card__media {
+		width: auto;
+		align-self: auto;
+	}
+}
+
+/* Toggles used by the admin live preview (elements are omitted on real pages) */
+
+.los[data-show-image="0"] .los-card__media,
+.los[data-show-host="0"] .los-card__host,
+.los[data-show-description="none"] .los-card__desc,
+.los[data-show-description="custom"] .los-card__desc:not([data-custom]),
+.los[data-show-updated="0"] .los-card__date,
+.los[data-show-button="0"] .los-btn,
+.los[data-show-contact="0"] .los-card__contact,
+.los[data-show-search="0"] .los-toolbar {
+	display: none;
+}
+
+/* Heading ---------------------------------------------------------------- */
+
+.los .los-head {
+	margin: 0 0 24px;
+}
+
+.los .los-head__title {
+	margin: 0 0 6px;
+	padding: 0;
+	font-size: 1.75rem;
+	font-weight: 700;
+	line-height: 1.25;
+	color: var(--los-ink);
+}
+
+.los .los-head__intro {
+	max-width: 720px;
+	margin: 0;
+	font-size: 1.0625rem;
+	line-height: 1.6;
+	color: var(--los-text);
+}
+
+/* Search ---------------------------------------------------------------- */
+
+.los .los-toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px 20px;
+	margin: 0 0 24px;
+}
+
+.los .los-searchbox {
+	position: relative;
+	display: flex;
+	flex: 1 1 320px;
+	align-items: center;
+	max-width: 520px;
+}
+
+.los .los-searchbox .los-icon {
+	position: absolute;
+	left: 18px;
+	color: var(--los-muted);
+	pointer-events: none;
+	transition: color 0.2s ease;
+}
+
+.los .los-searchbox:focus-within .los-icon {
+	color: var(--los-accent);
+}
+
+.los .los-search {
+	width: 100%;
+	height: 52px;
+	min-height: 52px;
+	margin: 0;
+	padding: 0 52px 0 50px;
+	font: inherit;
+	font-size: 1rem;
+	color: var(--los-ink);
+	background: #fff;
+	border: 1px solid var(--los-line);
+	border-radius: 999px;
+	box-shadow: 0 1px 2px rgba(20, 35, 43, 0.05), 0 6px 18px -10px rgba(20, 35, 43, 0.2);
+	-webkit-appearance: none;
+	appearance: none;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.los .los-search::placeholder {
+	color: #7b8a94;
+	opacity: 1;
+}
+
+.los .los-search::-webkit-search-cancel-button,
+.los .los-search::-webkit-search-decoration {
+	-webkit-appearance: none;
+	display: none;
+}
+
+.los .los-search:hover {
+	border-color: #c4ced5;
+}
+
+.los .los-search:focus {
+	border-color: var(--los-accent);
+	outline: none;
+	box-shadow: 0 0 0 4px color-mix(in srgb, var(--los-accent) 18%, transparent), 0 6px 18px -10px rgba(20, 35, 43, 0.2);
+}
+
+.los .los-clear {
+	position: absolute;
+	right: 10px;
+	display: grid;
+	place-items: center;
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	color: var(--los-muted);
+	cursor: pointer;
+	background: #eef2f4;
+	border: 0;
+	border-radius: 50%;
+	transition: background 0.15s ease, color 0.15s ease;
+}
+
+.los .los-clear:hover,
+.los .los-clear:focus-visible {
+	color: var(--los-on-accent);
+	background: var(--los-accent);
+	outline: none;
+}
+
+.los .los-clear .los-icon {
+	width: 16px;
+	height: 16px;
+}
+
+.los .los-count {
+	padding: 6px 14px;
+	font-size: 0.875rem;
+	font-weight: 600;
+	color: var(--los-accent);
+	white-space: nowrap;
+	background: color-mix(in srgb, var(--los-accent) 10%, #fff);
+	border-radius: 999px;
+}
+
+.los .los-none {
+	padding: 40px 16px;
+	text-align: center;
+	background: #f3f6f8;
+	border-radius: var(--los-radius);
+}
+
+.los .los-none p {
+	margin: 0 0 14px;
+	font-size: 1.0625rem;
+	color: var(--los-text);
+}
+
+.los .los-none__btn {
+	padding: 9px 18px;
+	font: inherit;
+	font-size: 0.9375rem;
+	font-weight: 600;
+	color: var(--los-on-accent);
+	cursor: pointer;
+	background: var(--los-accent);
+	border: 0;
+	border-radius: 999px;
+}
+
+.los .los-none__btn:hover,
+.los .los-none__btn:focus-visible {
+	filter: brightness(1.1);
+}
+
+/* Contact ---------------------------------------------------------------- */
+
+.los .los-card__contact {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 6px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.los .los-card__contact li {
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* Contact links sit above the card's stretched link so they stay clickable. */
+.los .los-card__contact a.los-chip {
+	position: relative;
+	z-index: 2;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	max-width: 100%;
+	padding: 5px 10px;
+	font-size: 0.8125rem;
+	line-height: 1.3;
+	color: var(--los-text);
+	text-decoration: none;
+	background: #f1f5f6;
+	border: 0;
+	border-radius: 999px;
+	box-shadow: none;
+	transition: background 0.15s ease, color 0.15s ease;
+}
+
+.los .los-card__contact a.los-chip:hover,
+.los .los-card__contact a.los-chip:focus-visible {
+	color: var(--los-on-accent);
+	text-decoration: none;
+	background: var(--los-accent);
+	outline: none;
+}
+
+.los .los-card__contact .los-icon {
+	flex: none;
+	width: 14px;
+	height: 14px;
+}
+
+.los .los-card__contact a.los-chip span {
+	text-decoration: none;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.los .los-empty {
+	margin: 0;
+	padding: 32px 16px;
+	text-align: center;
+	color: var(--los-muted);
+	background: #f3f6f8;
+	border-radius: var(--los-radius);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.los .los-card,
+	.los .los-card__img,
+	.los .los-btn,
+	.los .los-btn__arrow {
+		transition: none;
+	}
+
+	.los .los-card:hover,
+	.los .los-card:focus-within {
+		transform: none;
+	}
+
+	.los .los-card:hover .los-card__img {
+		transform: none;
+	}
 }

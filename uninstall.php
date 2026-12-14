@@ -18,3 +18,6 @@ foreach ( (array) $iium_los_urls as $iium_los_url ) {
 
 $wpdb->query( "DROP TABLE IF EXISTS {$iium_los_table}" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 delete_option( 'iium_los_db_version' );
+delete_option( 'iium_los_settings' );
+delete_option( 'iium_los_images' );
+delete_option( 'iium_los_details' );

@@ -4,3 +4,9 @@
 .DS_Store
 README.md
 *.zip
+.wordpress-org
+assets/icon-512.png
+docs
+examples
+.github
+phpcs.xml.dist
